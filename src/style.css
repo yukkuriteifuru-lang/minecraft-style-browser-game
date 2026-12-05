@@ -1,0 +1,37 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #87b9df; }
+canvas { display: block; width: 100%; height: 100%; }
+
+#crosshair {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  color: white; font: 28px monospace; text-shadow: 0 1px 2px #000;
+  pointer-events: none;
+}
+
+#hint {
+  position: fixed; left: 50%; top: 18%; transform: translateX(-50%);
+  text-align: center; color: white; font: 700 16px system-ui, sans-serif;
+  background: rgba(20, 25, 28, 0.72); padding: 12px 18px; border-radius: 8px;
+  border: 1px solid rgba(255,255,255,.2); text-shadow: 0 1px 2px #000;
+  transition: opacity .2s;
+}
+#hint.hidden { opacity: 0; pointer-events: none; }
+
+#hotbar {
+  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+  display: flex; gap: 4px; pointer-events: none;
+}
+.slot {
+  width: 72px; height: 54px; border: 2px solid rgba(255,255,255,.65);
+  background: rgba(20,20,20,.72); color: white; border-radius: 5px;
+  display: grid; place-items: end center; padding: 4px;
+  font: 700 11px system-ui, sans-serif; text-shadow: 0 1px 2px #000;
+  position: relative;
+}
+.slot.active { border-color: #fff; outline: 3px solid rgba(255,255,255,.35); transform: translateY(-4px); }
+.slot span { position: absolute; top: 3px; left: 5px; opacity: .7; }
+
+@media (max-width: 600px) {
+  .slot { width: 52px; }
+  #hint { width: 90%; }
+}
